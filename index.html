@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duel Balap Karung Matematika 3D</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="canvas-container"></div>
+
+    <div id="ui-layer">
+        
+        <section id="menu-screen" class="screen active">
+            <div class="card hero-card">
+                <h1>🏆 BALAP KARUNG<br><span>MATEMATIKA </span></h1>
+                
+                <div class="difficulty-selector">
+                    <label>Pilih Tingkat Kelas:</label>
+                    <div class="diff-buttons">
+                        <button class="diff-btn active" data-level="1">Kelas 1-2<br><small>(Tambah & Kurang)</small></button>
+                        <button class="diff-btn" data-level="2">Kelas 3-4<br><small>(Kali & Bagi Dasar)</small></button>
+                        <button class="diff-btn" data-level="3">Kelas 5-6<br><small>(Operasi Campuran)</small></button>
+                    </div>
+                </div>
+
+                <div class="menu-actions">
+                    <button id="btn-start" class="btn btn-primary pulse">⚔️ MULAI PERMAINAN</button>
+                    <button id="btn-rules" class="btn btn-secondary">📖 TATA CARA & PERATURAN</button>
+                </div>
+            </div>
+        </section>
+        <section id="rules-screen" class="screen">
+            <div class="card rules-card">
+                <h2>📖 Tata Cara & Peraturan Permainan</h2>
+                
+                <div class="rules-grid">
+                    <div class="rule-item">
+                        <div class="rule-icon">⌨️</div>
+                        <div class="rule-text">
+                            <h3>Keypad Samping Bersih</h3>
+                            <p>Pemain 1 memakai keypad di <strong>kiri</strong>, Pemain 2 memakai keypad di <strong>kanan</strong>. Arena 3D di tengah tetap terbuka lebar tanpa terhalang!</p>
+                        </div>
+                    </div>
+                    <div class="rule-item">
+                        <div class="rule-icon">🎯</div>
+                        <div class="rule-text">
+                            <h3>10 Langkah ke Finis</h3>
+                            <p>Jawab <strong>benar 10 kali</strong> untuk mencapai garis finis. Tekan <strong>C</strong> untuk hapus angka dan <strong>Go</strong> untuk mengirim jawaban.</p>
+                        </div>
+                    </div>
+                    <div class="rule-item">
+                        <div class="rule-icon">🚀</div>
+                        <div class="rule-text">
+                            <h3>Benar = Lompat Maju</h3>
+                            <p>Setiap jawaban benar membuat karakter melompat maju <strong>1 langkah</strong> menuju garis finis.</p>
+                        </div>
+                    </div>
+                    <div class="rule-item">
+                        <div class="rule-icon">⬅️</div>
+                        <div class="rule-text">
+                            <h3>Salah = Mundur 1 Langkah!</h3>
+                            <p>Jika jawaban salah, karakter tersandung dan <strong>mundur 1 langkah</strong> (minimal di posisi 0).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rules-footer">
+                    <button id="btn-back-menu" class="btn btn-primary">⬅ KEMBALI KE MENU</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="countdown-screen" class="screen">
+            <div class="countdown-box">
+                <div id="countdown-text" class="countdown-number">3</div>
+                <div id="countdown-sub" class="countdown-sub">PEMAIN 1 & PEMAIN 2 BERSIAP...</div>
+            </div>
+        </section>
+
+        <section id="game-hud" class="screen">
+            <div class="hud-top-center">
+                <button id="btn-quit" class="btn-icon" title="Keluar ke Menu">✖</button>
+            </div>
+
+            <div class="side-docks">
+                
+                <div class="keypad-card p1-card">
+                    <div class="q-banner p1-banner">
+                        <div class="p-badge">🔴 PEMAIN 1 (KIRI)</div>
+                        <div id="p1-question" class="q-text">1 + 9 = ?</div>
+                    </div>
+
+                    <div id="p1-display" class="answer-display"></div>
+
+                    <div class="numpad-grid">
+                        <button class="num-btn" data-p="1" data-key="1">1</button>
+                        <button class="num-btn" data-p="1" data-key="2">2</button>
+                        <button class="num-btn" data-p="1" data-key="3">3</button>
+                        <button class="num-btn" data-p="1" data-key="4">4</button>
+                        <button class="num-btn" data-p="1" data-key="5">5</button>
+                        <button class="num-btn" data-p="1" data-key="6">6</button>
+                        <button class="num-btn" data-p="1" data-key="7">7</button>
+                        <button class="num-btn" data-p="1" data-key="8">8</button>
+                        <button class="num-btn" data-p="1" data-key="9">9</button>
+                        <button class="num-btn btn-clear" data-p="1" data-key="C">C</button>
+                        <button class="num-btn" data-p="1" data-key="0">0</button>
+                        <button class="num-btn btn-go p1-go" data-p="1" data-key="GO">Go</button>
+                    </div>
+
+                    <div class="pos-pill">
+                        <span id="p1-pos-text">Posisi: 0/10</span>
+                        <span id="p1-toast" class="toast-msg"></span>
+                    </div>
+                </div>
+
+                <div class="center-clear-zone"></div>
+
+                <div class="keypad-card p2-card">
+                    <div class="q-banner p2-banner">
+                        <div class="p-badge">🔵 PEMAIN 2 (KANAN)</div>
+                        <div id="p2-question" class="q-text">8 + 7 = ?</div>
+                    </div>
+
+                    <div id="p2-display" class="answer-display"></div>
+
+                    <div class="numpad-grid">
+                        <button class="num-btn" data-p="2" data-key="1">1</button>
+                        <button class="num-btn" data-p="2" data-key="2">2</button>
+                        <button class="num-btn" data-p="2" data-key="3">3</button>
+                        <button class="num-btn" data-p="2" data-key="4">4</button>
+                        <button class="num-btn" data-p="2" data-key="5">5</button>
+                        <button class="num-btn" data-p="2" data-key="6">6</button>
+                        <button class="num-btn" data-p="2" data-key="7">7</button>
+                        <button class="num-btn" data-p="2" data-key="8">8</button>
+                        <button class="num-btn" data-p="2" data-key="9">9</button>
+                        <button class="num-btn btn-clear" data-p="2" data-key="C">C</button>
+                        <button class="num-btn" data-p="2" data-key="0">0</button>
+                        <button class="num-btn btn-go p2-go" data-p="2" data-key="GO">Go</button>
+                    </div>
+
+                    <div class="pos-pill">
+                        <span id="p2-pos-text">Posisi: 0/10</span>
+                        <span id="p2-toast" class="toast-msg"></span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="result-screen" class="screen">
+            <canvas id="confetti-canvas"></canvas>
+            <div class="card result-card">
+                <div class="trophy-burst">🏆🎉</div>
+                <div id="winner-badge" class="winner-badge">PEMENANG</div>
+                <h2 id="result-title">PEMAIN 1 MENANG!</h2>
+                <p id="result-desc">Selamat! Pemain 1 berhasil mencapai menjawab semua pertanyaan lebih dulu!</p>
+                
+                <div class="stats-box">
+                    <div class="stat p1-stat">
+                        <span class="stat-title">🟠 Pemain 1</span>
+                        <span class="stat-val" id="p1-final-steps">10 / 10</span>
+                        <span class="stat-lbl" id="p1-final-acc">Akurasi: 100%</span>
+                    </div>
+                    <div class="stat time-stat">
+                        <span class="stat-title">⏱️ Waktu</span>
+                        <span class="stat-val" id="final-time">00.0s</span>
+                        <span class="stat-lbl">Total Lomba</span>
+                    </div>
+                    <div class="stat p2-stat">
+                        <span class="stat-title">🔵 Pemain 2</span>
+                        <span class="stat-val" id="p2-final-steps">7 / 10</span>
+                        <span class="stat-lbl" id="p2-final-acc">Akurasi: 80%</span>
+                    </div>
+                </div>
+
+                <div class="menu-actions">
+                    <button id="btn-restart" class="btn btn-primary">🔄 TANDING ULANG</button>
+                    <button id="btn-home" class="btn btn-secondary">🏠 MENU UTAMA</button>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
